@@ -1,0 +1,17 @@
+Agent-loop check (Session 3, CFPB target) - SKIPPED, recorded honestly.
+
+Attempted Dec 25, 2026:
+  SENTINEL_LLM_PROVIDER=ollama SENTINEL_SERVER=cfpb .venv/bin/python agent/agent.py "..."
+
+The agent started correctly and printed:
+  LLM provider: ollama (local) (qwen2.5:3b)
+  Server target: cfpb (server_cfpb.py)
+then failed on the first LLM call: urllib.error.URLError [Errno 111]
+Connection refused to 127.0.0.1:11434. Ollama was not running at test
+time (no ollama process found). Per this session's rules the local
+model is used only if already running, so the agent loop was skipped
+rather than restarting services. The server-selection wiring itself
+is proven by the two header lines above, and the CFPB server is fully
+verified by eval/smoke_test_cfpb.py (7/7) and
+eval/mcp_protocol_test_cfpb.py (PASS) over the real MCP protocol.
+The live agent loop against CFPB is exercised in Session 4's eval.

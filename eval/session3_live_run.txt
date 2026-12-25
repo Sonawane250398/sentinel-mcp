@@ -1,0 +1,16 @@
+LLM provider: ollama (local) (qwen2.5:3b)
+
+Q: How many alerts were there by rule?
+  -> get_kpi({"kpi_name": "alerts_by_rule"}) [2 rows]
+
+A: There are 6 alerts grouped under the "Structuring - repeated cash under 10k" rule. There are 4 alerts grouped under the "High-risk jurisdiction counterparty" rule.
+
+Q: How many customers are in each segment?
+  -> get_kpi({"kpi_name": "customers_by_segment"}) [4 rows]
+
+A: There are 141 customers in the Retail segment, 59 in the Small Business segment, 53 in the Private segment, and 47 in the Commercial segment.
+
+Q: Which channel had the highest total transaction amount?
+  -> run_sql_readonly({"sql": "SELECT t1.channel, SUM(t1.amount) as total_amount FROM transactions AS t1 JOIN accounts AS t2 ON t1.account_id = t2.id GROUP BY t1.channel ORDER BY total_amount DESC LIMIT 1;"}) [BLOCKED]
+
+A: It seems there was an issue with the data retrieval as there is no column named 'id' in the accounts table that can be used for joining. We will have to adjust the query to use another column for joining. Let's retry with a different column.

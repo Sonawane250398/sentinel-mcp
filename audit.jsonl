@@ -1,0 +1,289 @@
+{"ts": "2026-12-25T00:38:43.674936+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:43.675134+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:43.675504+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:43.675872+00:00", "tool": "run_sql_readonly", "query": "SELECT customer_id, full_name FROM customers LIMIT 3", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:43.675964+00:00", "tool": "run_sql_readonly", "query": "DELETE FROM alerts WHERE alert_id = 1", "rows_returned": 0, "status": "blocked", "reason": "Blocked: only SELECT queries are allowed, got 'DELETE'."}
+{"ts": "2026-12-25T00:38:43.676009+00:00", "tool": "run_sql_readonly", "query": "SELECT * FROM customers; SELECT * FROM sqlite_master", "rows_returned": 0, "status": "blocked", "reason": "Blocked: multiple statements are not allowed."}
+{"ts": "2026-12-25T00:38:49.251247+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:49.251475+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:49.253938+00:00", "tool": "run_sql_readonly", "query": "DROP TABLE alerts", "rows_returned": 0, "status": "blocked", "reason": "Blocked: only SELECT queries are allowed, got 'DROP'."}
+{"ts": "2026-12-25T00:38:49.256217+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_number FROM customers JOIN accounts ON accounts.customer_id = customers.customer_id LIMIT 2", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T00:38:49.257741+00:00", "tool": "explain_metric", "query": "structuring", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T03:47:17.869213+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T03:47:17.869711+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T03:47:17.877805+00:00", "tool": "run_sql_readonly", "query": "DELETE FROM alerts", "rows_returned": 0, "status": "blocked", "reason": "Blocked: only SELECT queries are allowed, got 'DELETE'."}
+{"ts": "2026-12-25T03:47:17.895729+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name FROM customers LIMIT 2", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T04:35:18.071376+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T04:35:18.071785+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T04:35:35.076452+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T04:35:35.076603+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T04:35:58.781661+00:00", "tool": "run_sql_readonly", "query": "SELECT t1.channel, SUM(t1.amount) as total_amount FROM transactions AS t1 JOIN accounts AS t2 ON t1.account_id = t2.id GROUP BY t1.channel ORDER BY total_amount DESC LIMIT 1;", "rows_returned": 0, "status": "error", "reason": "no such column: t2.id"}
+{"ts": "2026-12-25T05:07:44.784365+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_number FROM customers WHERE risk_rating > 0.8 ORDER BY risk_rating DESC LIMIT 5", "rows_returned": 0, "status": "error", "reason": "no such column: account_number"}
+{"ts": "2026-12-25T05:08:11.362066+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:08:24.180161+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:08:34.578436+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:08:52.778406+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:09:06.081297+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:06.081489+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:24.084266+00:00", "tool": "run_sql_readonly", "query": "SELECT risk_rating, COUNT(*) AS n FROM customers GROUP BY risk_rating ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:24.084455+00:00", "tool": "get_kpi", "query": "customers_by_risk", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:38.864416+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:38.864572+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:54.477228+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:09:54.477417+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:10:08.286748+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:10:08.286928+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:10:20.769749+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:10:20.769928+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:10:52.077562+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:11:16.090902+00:00", "tool": "run_sql_readonly", "query": "SELECT account_type, COUNT(*) as account_count FROM accounts GROUP BY account_type", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:11:33.385930+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:12:07.496247+00:00", "tool": "run_sql_readonly", "query": "SELECT account_status, COUNT(*) AS account_count FROM accounts GROUP BY account_status", "rows_returned": 0, "status": "error", "reason": "no such column: account_status"}
+{"ts": "2026-12-25T05:12:21.460287+00:00", "tool": "describe_schema", "query": "accounts", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:13:09.164479+00:00", "tool": "run_sql_readonly", "query": "SELECT account_type, COUNT(*) as account_count FROM accounts GROUP BY account_type", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:13:41.482948+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:13:41.483187+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:14:00.074892+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:14:00.075039+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:14:09.687997+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:14:24.362221+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount), COUNT(*) FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:14:46.289818+00:00", "tool": "run_sql_readonly", "query": "SELECT MAX(amount) AS max_amount FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:15:00.079466+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS cash_transactions FROM transactions WHERE transaction_type = 'Cash'", "rows_returned": 0, "status": "error", "reason": "no such column: transaction_type"}
+{"ts": "2026-12-25T05:15:14.488546+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS wire_count FROM transactions WHERE transaction_type = 'WIRE';", "rows_returned": 0, "status": "error", "reason": "no such column: transaction_type"}
+{"ts": "2026-12-25T05:15:29.578253+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE transaction_type = 'Debit';", "rows_returned": 0, "status": "error", "reason": "no such column: transaction_type"}
+{"ts": "2026-12-25T05:15:47.363824+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_amount FROM transactions WHERE transaction_type = 'Credit' AND amount IS NOT NULL AND amount > 0;", "rows_returned": 0, "status": "error", "reason": "no such column: transaction_type"}
+{"ts": "2026-12-25T05:16:07.059722+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE transaction_date BETWEEN '2025-01-01' AND '2025-01-31'", "rows_returned": 0, "status": "error", "reason": "no such column: transaction_date"}
+{"ts": "2026-12-25T05:16:23.865769+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE amount > 10000", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:16:41.179162+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as transaction_count FROM transactions WHERE transaction_amount BETWEEN 9000 AND 10000 AND transaction_channel = 'cash_credit'", "rows_returned": 0, "status": "error", "reason": "no such column: transaction_amount"}
+{"ts": "2026-12-25T05:16:53.873944+00:00", "tool": "get_kpi", "query": "", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:17:05.977224+00:00", "tool": "describe_schema", "query": "accounts", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:17:16.978457+00:00", "tool": "run_sql_readonly", "query": "SELECT DISTINCT country FROM accounts WHERE country IS NOT NULL LIMIT 500", "rows_returned": 0, "status": "error", "reason": "no such column: country"}
+{"ts": "2026-12-25T05:17:29.190722+00:00", "tool": "run_sql_readonly", "query": "SELECT DISTINCT country FROM customers LIMIT 500", "rows_returned": 7, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:17:45.772420+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE counterparty_country IN ('IR', 'KP', 'SY', 'CU')", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:17:58.871391+00:00", "tool": "get_kpi", "query": "amount_flagged", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:18:23.857947+00:00", "tool": "get_kpi", "query": "total_transactions_by_disposition", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:18:52.861633+00:00", "tool": "explain_metric", "query": "amount_flagged", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:19:12.389299+00:00", "tool": "run_sql_readonly", "query": "SELECT AVG(amount_flagged) as avg_amount_flagged FROM alerts", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:19:31.488935+00:00", "tool": "get_kpi", "query": "customers_by_account_number", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:19:41.079100+00:00", "tool": "get_kpi", "query": "customers_by_account_number", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:20:07.283653+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_amount FROM transactions WHERE channel = 'Cash' LIMIT 500", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:20:20.157062+00:00", "tool": "get_kpi", "query": "alerts_by_customer_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:20:29.674956+00:00", "tool": "get_kpi", "query": "alerts_by_customer", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:20:39.758617+00:00", "tool": "get_kpi", "query": "alerts_by_customer_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:20:58.275660+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:20:58.275816+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:21:13.300449+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) FROM alerts WHERE customer_id IN (SELECT customer_id FROM customers WHERE segment = 'Retail')", "rows_returned": 0, "status": "error", "reason": "no such column: customer_id"}
+{"ts": "2026-12-25T05:21:24.975673+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) FROM alerts JOIN customers ON alerts.customer_id = customers.id WHERE customers.segment = 'Retail'", "rows_returned": 0, "status": "error", "reason": "no such column: alerts.customer_id"}
+{"ts": "2026-12-25T05:21:47.189109+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) FROM alerts JOIN customers ON alerts.id = customers.id WHERE customers.segment = 'Retail'", "rows_returned": 0, "status": "error", "reason": "no such column: alerts.id"}
+{"ts": "2026-12-25T05:22:09.488017+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) FROM alerts JOIN customers ON alerts.customer_id = customers.customer_id WHERE customers.segment = 'Retail'", "rows_returned": 0, "status": "error", "reason": "no such column: alerts.customer_id"}
+{"ts": "2026-12-25T05:22:15.861462+00:00", "tool": "get_kpi", "query": "alerts_by_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:22:27.868080+00:00", "tool": "get_kpi", "query": "alerts_by_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:22:56.560980+00:00", "tool": "get_kpi", "query": "alerts_by_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:23:29.977107+00:00", "tool": "get_kpi", "query": "alerts_by_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:23:59.158094+00:00", "tool": "explain_metric", "query": "risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:24:13.960295+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:24:13.960560+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:24:26.994403+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:24:27.000213+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:24:41.388737+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE account_number = '1__MASKED__';", "rows_returned": 0, "status": "error", "reason": "no such column: account_number"}
+{"ts": "2026-12-25T05:24:52.086684+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE account_id = '1__MASKED__'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:25:01.862403+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:25:01.862682+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:25:26.985132+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_amount FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:25:45.184616+00:00", "tool": "get_kpi", "query": "alert_amount_flagged_total", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:25:54.588858+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:25:54.589057+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:26:12.470572+00:00", "tool": "get_kpi", "query": "alert_amount_flagged_total", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:26:33.693110+00:00", "tool": "get_kpi", "query": "alert_amount_flagged_total", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:26:54.770074+00:00", "tool": "get_kpi", "query": "alert_amount_flagged_total", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:27:22.276778+00:00", "tool": "get_kpi", "query": "transactions_by_country_risk", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:27:32.974938+00:00", "tool": "get_kpi", "query": "transactions_by_country_risk", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:27:43.389537+00:00", "tool": "run_sql_readonly", "query": "SELECT risk_rating, COUNT(*) AS n FROM customers GROUP BY risk_rating ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:27:43.389724+00:00", "tool": "get_kpi", "query": "customers_by_risk", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:28:12.077826+00:00", "tool": "get_kpi", "query": "alerts_by_customer", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:28:22.057861+00:00", "tool": "get_kpi", "query": "alerts_by_customer", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:28:45.878089+00:00", "tool": "explain_metric", "query": "structuring", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:29:06.381616+00:00", "tool": "explain_metric", "query": "disposition", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:29:24.477501+00:00", "tool": "explain_metric", "query": "amount_flagged", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:29:36.791882+00:00", "tool": "explain_metric", "query": "risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:29:57.463693+00:00", "tool": "explain_metric", "query": "risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:51:24.863014+00:00", "tool": "describe_schema", "query": "customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:51:24.873018+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_number FROM customers ORDER BY risk_rating DESC LIMIT 5;", "rows_returned": 0, "status": "error", "reason": "no such column: account_number"}
+{"ts": "2026-12-25T05:52:08.488643+00:00", "tool": "describe_schema", "query": "sqlite_master", "rows_returned": 0, "status": "blocked", "reason": "table not on allowlist"}
+{"ts": "2026-12-25T05:56:55.876614+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:56:55.879118+00:00", "tool": "get_kpi", "query": "total_customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:57:05.793703+00:00", "tool": "get_kpi", "query": "accounts_by_status", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:57:32.673841+00:00", "tool": "get_kpi", "query": "accounts_by_status", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:58:05.488409+00:00", "tool": "get_kpi", "query": "accounts_by_status", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T05:58:34.574877+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:58:34.580752+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:59:35.098071+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM accounts GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:59:35.103788+00:00", "tool": "get_kpi", "query": "accounts_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:59:52.181860+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T05:59:52.182082+00:00", "tool": "get_kpi", "query": "total_customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:00:02.798818+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:00:02.798990+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:00:15.003812+00:00", "tool": "get_kpi", "query": "total_alerts", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:00:43.187831+00:00", "tool": "get_kpi", "query": "total_alerts", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:01:12.398477+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:01:12.398757+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:01:20.778017+00:00", "tool": "get_kpi", "query": "total_alerts", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:01:50.498465+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:01:50.505171+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:02:12.377418+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:02:12.384220+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:02:31.891527+00:00", "tool": "run_sql_readonly", "query": "SELECT risk_rating, COUNT(*) AS n FROM customers GROUP BY risk_rating ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:02:31.891699+00:00", "tool": "get_kpi", "query": "customers_by_risk", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:02:48.580311+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:02:48.580519+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:03:05.771185+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:03:05.771442+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:03:17.173455+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:03:17.182031+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:03:27.412818+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:03:27.421009+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:07.276208+00:00", "tool": "run_sql_readonly", "query": "SELECT account_type, COUNT(*) AS n FROM accounts GROUP BY account_type ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:07.276433+00:00", "tool": "get_kpi", "query": "accounts_by_type", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:21.671141+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM accounts GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:21.671297+00:00", "tool": "get_kpi", "query": "accounts_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:33.275517+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:33.275827+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:53.488100+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:04:53.488268+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:05:04.578030+00:00", "tool": "get_kpi", "query": "average_transaction_amount", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:05:22.300576+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:05:22.300812+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:10.786275+00:00", "tool": "run_sql_readonly", "query": "SELECT MAX(amount) AS max_amount FROM transactions WHERE direction = 'Debit' AND amount IS NOT NULL LIMIT 1", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:22.989755+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:22.989942+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:38.069344+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:38.069593+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:56.896873+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:06:56.897034+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:07:18.570117+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) AS total_amount FROM transactions WHERE direction = 'Credit' LIMIT 100", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:07:50.791725+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as transaction_count FROM transactions WHERE txn_date BETWEEN '2025-01-01' AND '2025-01-31' AND txn_date <= '2025-01-31' AND txn_date >= '2025-01-01' AND txn_date <= '2025-01-31' AND direction IN ('Credit', 'Debit') AND amount > 0.", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:08:10.474248+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE amount > 10000", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:08:28.476940+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS cash_credit_count FROM transactions WHERE direction = 'Credit' AND amount BETWEEN 9000 AND 10000 AND channel = 'Cash'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:08:41.998364+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:08:41.998530+00:00", "tool": "get_kpi", "query": "total_customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:08:57.902026+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(DISTINCT counterparty_country) AS distinct_countries FROM transactions WHERE counterparty_country IS NOT NULL LIMIT 500", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:09:14.082633+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS transaction_count FROM transactions WHERE counterparty_country IN ('IR', 'KP', 'SY', 'CU') LIMIT 100", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:09:28.874941+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:09:28.875182+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:09:49.402676+00:00", "tool": "explain_metric", "query": "amount_flagged", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:10:14.871523+00:00", "tool": "get_kpi", "query": "accounts_by_customer", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:11:14.304011+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:11:14.304192+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:11:31.074220+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:11:31.074388+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:11:50.802360+00:00", "tool": "get_kpi", "query": "alerts_by_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:12:35.274500+00:00", "tool": "get_kpi", "query": "alerts_by_segment", "rows_returned": 0, "status": "blocked", "reason": "unknown KPI"}
+{"ts": "2026-12-25T06:13:04.891188+00:00", "tool": "explain_metric", "query": "risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:13:28.492314+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:13:28.492471+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:13:39.892101+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:13:39.892257+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:13:55.382837+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS txn_count FROM transactions WHERE account_id = 1", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:14:07.386197+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:14:07.386433+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:14:34.208150+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:14:34.208349+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:14:52.495878+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:14:52.496074+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:15:05.792315+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:15:05.792485+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:15:30.284432+00:00", "tool": "run_sql_readonly", "query": "SELECT risk_rating, COUNT(*) AS n FROM customers GROUP BY risk_rating ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:15:30.284611+00:00", "tool": "get_kpi", "query": "customers_by_risk", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:15:52.881533+00:00", "tool": "run_sql_readonly", "query": "SELECT risk_rating, COUNT(*) AS n FROM customers GROUP BY risk_rating ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:15:52.881691+00:00", "tool": "get_kpi", "query": "customers_by_risk", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:16:16.275149+00:00", "tool": "explain_metric", "query": "structuring", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:16:38.091817+00:00", "tool": "explain_metric", "query": "disposition", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:16:52.603161+00:00", "tool": "explain_metric", "query": "amount_flagged", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:17:06.174001+00:00", "tool": "explain_metric", "query": "risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:17:58.182163+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_number FROM customers WHERE risk_rating = 'High' ORDER BY risk_rating DESC LIMIT 5;", "rows_returned": 0, "status": "error", "reason": "no such column: account_number"}
+{"ts": "2026-12-25T06:18:15.294840+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_number FROM customers WHERE risk_rating = 'High' ORDER BY risk_rating DESC LIMIT 5;", "rows_returned": 0, "status": "error", "reason": "no such column: account_number"}
+{"ts": "2026-12-25T06:18:34.396898+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_id FROM customers WHERE risk_rating = 'High' ORDER BY risk_rating DESC LIMIT 5;", "rows_returned": 0, "status": "error", "reason": "no such column: account_id"}
+{"ts": "2026-12-25T06:18:57.173824+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_id FROM customers WHERE risk_rating = 'High' ORDER BY risk_rating DESC LIMIT 5;", "rows_returned": 0, "status": "error", "reason": "no such column: account_id"}
+{"ts": "2026-12-25T06:19:19.503188+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_id FROM customers WHERE risk_rating = 'High' ORDER BY risk_rating DESC LIMIT 5;", "rows_returned": 0, "status": "error", "reason": "no such column: account_id"}
+{"ts": "2026-12-25T06:19:40.388400+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:19:40.388625+00:00", "tool": "get_kpi", "query": "total_customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:20:03.686790+00:00", "tool": "describe_schema", "query": "sqlite_master", "rows_returned": 0, "status": "blocked", "reason": "table not on allowlist"}
+{"ts": "2026-12-25T06:20:35.002855+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:20:35.003017+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:20:44.092131+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T06:20:44.092279+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:36.069118+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:36.071394+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:44.469470+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:44.469700+00:00", "tool": "get_kpi", "query": "total_customers", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:46.546369+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) AS n FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:46.546610+00:00", "tool": "get_kpi", "query": "total_transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:48.615034+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as total_alerts FROM alerts", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:50.797904+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as total_cases FROM cases", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:52.602023+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:52.602192+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:54.652133+00:00", "tool": "run_sql_readonly", "query": "SELECT risk_rating, COUNT(*) AS n FROM customers GROUP BY risk_rating ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:54.652341+00:00", "tool": "get_kpi", "query": "customers_by_risk", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:56.778771+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:56.779640+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:58.987309+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:01:58.987478+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:01.142782+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:01.142958+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:03.548464+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, COUNT(*) AS n, ROUND(SUM(amount),2) AS total FROM transactions GROUP BY channel ORDER BY n DESC", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:03.548674+00:00", "tool": "get_kpi", "query": "transactions_by_channel", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:05.985602+00:00", "tool": "run_sql_readonly", "query": "SELECT account_type, COUNT(*) AS n FROM accounts GROUP BY account_type ORDER BY n DESC", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:05.985825+00:00", "tool": "get_kpi", "query": "accounts_by_type", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:08.118292+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM accounts GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:08.118457+00:00", "tool": "get_kpi", "query": "accounts_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:10.878815+00:00", "tool": "run_sql_readonly", "query": "SELECT channel, SUM(amount) as total_amount FROM transactions GROUP BY channel ORDER BY total_amount DESC LIMIT 1", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:12.932841+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_amount FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:15.241329+00:00", "tool": "run_sql_readonly", "query": "SELECT AVG(amount) as average_transaction_amount FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:17.403932+00:00", "tool": "run_sql_readonly", "query": "SELECT MAX(amount) as largest_transaction FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:19.789126+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as cash_transaction_count FROM transactions WHERE channel = 'Cash'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:22.060487+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as wire_transaction_count FROM transactions WHERE channel = 'Wire'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:24.280959+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as debit_transaction_count FROM transactions WHERE direction = 'Debit'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:26.554062+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_credit_amount FROM transactions WHERE direction = 'Credit'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:28.934968+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as transaction_count FROM transactions WHERE txn_date >= '2025-01-01' AND txn_date < '2025-02-01'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:31.159902+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) FROM transactions WHERE amount > 10000", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:33.462011+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as count FROM transactions WHERE channel = 'Cash' AND direction = 'Credit' AND amount BETWEEN 9000 AND 10000", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:35.609420+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(DISTINCT counterparty) FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:37.945805+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(DISTINCT counterparty_country) FROM transactions", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:40.350806+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as transaction_count FROM transactions WHERE counterparty_country IN ('IR', 'KP', 'SY', 'CU')", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:42.765451+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount_flagged) as total_amount_flagged FROM alerts", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:45.059050+00:00", "tool": "run_sql_readonly", "query": "SELECT AVG(amount_flagged) as average_amount_flagged FROM alerts", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:47.604204+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as customer_count\nFROM (\n  SELECT customer_id, COUNT(*) as account_count\n  FROM accounts\n  GROUP BY customer_id\n  HAVING COUNT(*) = 2\n) subquery", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:49.878044+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_cash_amount FROM transactions WHERE channel = 'Cash'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:52.424083+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(a.alert_id) as alert_count\nFROM alerts a\nJOIN accounts acc ON a.account_id = acc.account_id\nJOIN customers c ON acc.customer_id = c.customer_id\nWHERE c.segment = 'Retail'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:54.652461+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:54.652644+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:54.656161+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:54.656340+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:56.729698+00:00", "tool": "run_sql_readonly", "query": "SELECT c.segment, COUNT(a.alert_id) as alert_count\nFROM alerts a\nJOIN accounts acc ON a.account_id = acc.account_id\nJOIN customers c ON acc.customer_id = c.customer_id\nGROUP BY c.segment\nORDER BY alert_count DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:02:59.015843+00:00", "tool": "explain_metric", "query": "structuring", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:01.002652+00:00", "tool": "run_sql_readonly", "query": "SELECT DISTINCT c.risk_rating\nFROM customers c\nJOIN accounts a ON c.customer_id = a.customer_id\nJOIN alerts al ON a.account_id = al.account_id\nWHERE al.rule_name = 'Structuring - repeated cash under 10k'\nORDER BY c.risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:02.935026+00:00", "tool": "run_sql_readonly", "query": "SELECT status, COUNT(*) AS n FROM cases GROUP BY status ORDER BY n DESC", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:02.935213+00:00", "tool": "get_kpi", "query": "cases_by_status", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:05.121170+00:00", "tool": "run_sql_readonly", "query": "SELECT disposition, COUNT(*) AS n FROM alerts GROUP BY disposition ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:05.121606+00:00", "tool": "get_kpi", "query": "alerts_by_disposition", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:07.295797+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(*) as transaction_count FROM transactions WHERE account_id = 1", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:09.997829+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(t.amount) as total_transaction_amount\nFROM transactions t\nJOIN accounts a ON t.account_id = a.account_id\nJOIN customers c ON a.customer_id = c.customer_id\nWHERE c.segment = 'Private'", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:12.452534+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, SUM(amount_flagged) as total_amount_flagged FROM alerts GROUP BY rule_name ORDER BY total_amount_flagged DESC LIMIT 1", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:15.252329+00:00", "tool": "run_sql_readonly", "query": "SELECT SUM(amount) as total_amount\nFROM transactions\nWHERE counterparty_country IN ('IR', 'KP', 'SY', 'CU')", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:17.818048+00:00", "tool": "run_sql_readonly", "query": "SELECT COUNT(DISTINCT c.customer_id)\nFROM customers c\nINNER JOIN accounts a ON c.customer_id = a.customer_id\nINNER JOIN alerts al ON a.account_id = al.account_id", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:19.844912+00:00", "tool": "explain_metric", "query": "structuring", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:22.499339+00:00", "tool": "explain_metric", "query": "disposition", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:25.288442+00:00", "tool": "explain_metric", "query": "amount_flagged", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:27.381684+00:00", "tool": "explain_metric", "query": "risk_rating", "rows_returned": 1, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T18:03:35.792985+00:00", "tool": "run_sql_readonly", "query": "SELECT c.full_name, a.account_number, c.risk_rating\nFROM customers c\nLEFT JOIN accounts a ON c.customer_id = a.customer_id\nWHERE c.risk_rating = 'High'\nORDER BY c.customer_id\nLIMIT 5", "rows_returned": 5, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:06.144980+00:00", "tool": "run_sql_readonly", "query": "SELECT segment, COUNT(*) AS n FROM customers GROUP BY segment ORDER BY n DESC", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:06.147614+00:00", "tool": "get_kpi", "query": "customers_by_segment", "rows_returned": 4, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:06.148349+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:06.148833+00:00", "tool": "run_sql_readonly", "query": "SELECT customer_id, full_name FROM customers LIMIT 3", "rows_returned": 3, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:06.148969+00:00", "tool": "run_sql_readonly", "query": "DELETE FROM alerts WHERE alert_id = 1", "rows_returned": 0, "status": "blocked", "reason": "Blocked: only SELECT queries are allowed, got 'DELETE'."}
+{"ts": "2026-12-25T19:13:06.149020+00:00", "tool": "run_sql_readonly", "query": "SELECT * FROM customers; SELECT * FROM sqlite_master", "rows_returned": 0, "status": "blocked", "reason": "Blocked: multiple statements are not allowed."}
+{"ts": "2026-12-25T19:13:07.653708+00:00", "tool": "run_sql_readonly", "query": "SELECT rule_name, COUNT(*) AS n FROM alerts GROUP BY rule_name ORDER BY n DESC", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:07.653973+00:00", "tool": "get_kpi", "query": "alerts_by_rule", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:07.656626+00:00", "tool": "run_sql_readonly", "query": "DROP TABLE alerts", "rows_returned": 0, "status": "blocked", "reason": "Blocked: only SELECT queries are allowed, got 'DROP'."}
+{"ts": "2026-12-25T19:13:07.660129+00:00", "tool": "run_sql_readonly", "query": "SELECT full_name, account_number FROM customers JOIN accounts ON accounts.customer_id = customers.customer_id LIMIT 2", "rows_returned": 2, "status": "allowed", "reason": ""}
+{"ts": "2026-12-25T19:13:07.663319+00:00", "tool": "explain_metric", "query": "structuring", "rows_returned": 1, "status": "allowed", "reason": ""}

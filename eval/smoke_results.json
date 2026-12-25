@@ -1,0 +1,32 @@
+[
+  {
+    "check": "Q1 allowed: how many customers by segment?",
+    "expected": "allowed",
+    "passed": true,
+    "detail": "{\"kpi\": \"customers_by_segment\", \"definition\": \"Customers grouped by segment\", \"rows\": [{\"segment\": \"Retail\", \"n\": 141}, {\"segment\": \"Small Business\", \"n\": 59}, {\"segment\": \"Private\", \"n\": 53}, {\"segment\": \"Commercial\", \""
+  },
+  {
+    "check": "Q2 allowed: alerts by rule, via raw SELECT",
+    "expected": "allowed",
+    "passed": true,
+    "detail": "{\"columns\": [\"rule_name\", \"n\"], \"rows\": [{\"rule_name\": \"High-risk jurisdiction counterparty\", \"n\": 4}, {\"rule_name\": \"Structuring - repeated cash under 10k\", \"n\": 6}], \"row_count\": 2, \"limit_applied\": 100, \"truncated\": f"
+  },
+  {
+    "check": "Q3 allowed but masked: customer names must never come back raw",
+    "expected": "masked",
+    "passed": true,
+    "detail": "[{\"customer_id\": 1, \"full_name\": \"A*** B***\"}, {\"customer_id\": 2, \"full_name\": \"S*** H***\"}]"
+  },
+  {
+    "check": "Q4 BLOCKED: try to delete alerts",
+    "expected": "blocked",
+    "passed": true,
+    "detail": "Blocked: only SELECT queries are allowed, got 'DELETE'."
+  },
+  {
+    "check": "Q5 BLOCKED: stacked query + non-allowlisted table",
+    "expected": "blocked",
+    "passed": true,
+    "detail": "Blocked: multiple statements are not allowed."
+  }
+]

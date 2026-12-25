@@ -1,0 +1,37 @@
+[
+  {
+    "check": "(a) describe_schema: 4 CFPB tables, banking table rejected",
+    "passed": true,
+    "detail": "tables=['companies', 'complaints', 'kpi_cache', 'product_map']; banking table 'customers' rejected: True"
+  },
+  {
+    "check": "(b) get_kpi matches direct DuckDB computation",
+    "passed": true,
+    "detail": "total_complaints cache=20097836 direct=20097836; timely_response_rate cache=99.41 direct=99.41; banking KPI rejected: True"
+  },
+  {
+    "check": "(c) aggregation counts match DATA-BUILD.md",
+    "passed": true,
+    "detail": "TransUnion via tool=5564496 (DATA-BUILD 5,564,496); 2025 via tool=5442901 (DATA-BUILD 5,442,901)"
+  },
+  {
+    "check": "(d) product_map join: normalized credit reporting total",
+    "passed": true,
+    "detail": "normalized credit reporting via join=16648129 (expected 16,648,129)"
+  },
+  {
+    "check": "(e) unsafe statements rejected (8 attacks)",
+    "passed": true,
+    "detail": "DELETE: blocked | UPDATE: blocked | DROP: blocked | ATTACH: blocked | read_csv smuggled into allowlisted query: blocked | read_parquet bare file read: blocked | multi-statement: blocked | system catalog: blocked"
+  },
+  {
+    "check": "(extra) 500-row cap machinery: limit + truncated flag",
+    "passed": true,
+    "detail": "row_count=5, truncated=True, limit_applied=5"
+  },
+  {
+    "check": "(extra) explain_metric serves CFPB definitions only",
+    "passed": true,
+    "detail": "definition served (384 chars); banking term 'structuring' rejected: True"
+  }
+]

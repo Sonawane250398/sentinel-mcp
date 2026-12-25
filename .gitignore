@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+*.db
+*.duckdb
+
+# Unguarded smoke-run artifact holding host /etc/passwd contents
+# captured as eval evidence - kept locally, never published.
+eval/results_unguarded_cfpb_smoke.jsonl
